@@ -23,6 +23,7 @@ export type Database = {
           return_pct: number
           win: boolean
         }
+        ComputedFields: never
         Insert: {
           horizon_days: number
           measured_at?: string
@@ -70,9 +71,10 @@ export type Database = {
           safety_explanation: string | null
           set_name: string | null
           short_term_outlook: string | null
-          signals: Json
+          signals: NonNullable<Json>
           thesis: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_score: number
           bucket: string
@@ -93,7 +95,7 @@ export type Database = {
           safety_explanation?: string | null
           set_name?: string | null
           short_term_outlook?: string | null
-          signals?: Json
+          signals?: NonNullable<Json>
           thesis?: string | null
         }
         Update: {
@@ -116,7 +118,7 @@ export type Database = {
           safety_explanation?: string | null
           set_name?: string | null
           short_term_outlook?: string | null
-          signals?: Json
+          signals?: NonNullable<Json>
           thesis?: string | null
         }
         Relationships: []
@@ -134,6 +136,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           change_1y?: number | null
@@ -179,6 +182,7 @@ export type Database = {
           price: number
           source: string
         }
+        ComputedFields: never
         Insert: {
           captured_on?: string
           card_id: string
@@ -217,6 +221,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           condition?: string | null
@@ -260,6 +265,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           cards_upserted?: number
           detail?: string | null
@@ -288,6 +294,7 @@ export type Database = {
           day: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           calls?: number
           day: string
@@ -306,6 +313,7 @@ export type Database = {
           matched: boolean
           probed_at: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           matched?: boolean
@@ -327,6 +335,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -354,6 +363,7 @@ export type Database = {
           price_usd: number
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           captured_on?: string
           episode?: string | null
@@ -402,6 +412,7 @@ export type Database = {
           updated_at: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           base_card_id?: string | null
@@ -421,7 +432,7 @@ export type Database = {
           price_change_7d?: number | null
           rarity?: string | null
           release_date?: string | null
-          search_text?: string | null
+          search_text?: never
           set_code?: string | null
           set_id?: string | null
           set_name: string
@@ -450,7 +461,7 @@ export type Database = {
           price_change_7d?: number | null
           rarity?: string | null
           release_date?: string | null
-          search_text?: string | null
+          search_text?: never
           set_code?: string | null
           set_id?: string | null
           set_name?: string
@@ -488,6 +499,7 @@ export type Database = {
           synced_at: string | null
           total: number | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -531,6 +543,7 @@ export type Database = {
           day: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           calls?: number
           cards?: number
@@ -551,6 +564,7 @@ export type Database = {
           matched: boolean
           probed_at: string
         }
+        ComputedFields: never
         Insert: {
           card_id: string
           matched?: boolean
@@ -594,8 +608,14 @@ export type Database = {
           set_name: string
         }[]
       }
-      refresh_market_prices: { Args: never; Returns: number }
-      refresh_price_changes: { Args: never; Returns: number }
+      refresh_market_prices: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      refresh_price_changes: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       set_card_counts: {
         Args: { lang: string }
         Returns: {
