@@ -131,8 +131,7 @@ export function lerp(a: number, b: number, t: number): number {
 }
 
 /**
- * Appends a monotone cubic through each unbroken run of finite points, so the curve never
- * overshoots the data; with `floor` each run closes down to that y as an area.
+ * Appends straight segments through each unbroken run of finite points; with `floor` each run closes down to that y as an area.
  */
 export function addCurve(b: SkPathBuilder, xs: number[], ys: number[], floor: number | null) {
   "worklet";
@@ -145,29 +144,9 @@ export function addCurve(b: SkPathBuilder, xs: number[], ys: number[], floor: nu
     let end = start;
     while (end + 1 < n && ok(end + 1)) end++;
     const len = end - start + 1;
-    const d: number[] = [];
-    for (let i = start; i < end; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i] || 1));
-    const m: number[] = [];
-    for (let k = 0; k < len; k++) {
-      if (len === 1) m.push(0);
-      else if (k === 0) m.push(d[0]);
-      else if (k === len - 1) m.push(d[len - 2]);
-      else {
-        const s0 = d[k - 1];
-        const s1 = d[k];
-        m.push(
-          s0 * s1 <= 0
-            ? 0
-            : (Math.sign(s0) + Math.sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), Math.abs((s0 + s1) / 4)),
-        );
-      }
-    }
+    // Straight segments between readings: Vaultra never draws a smoothed price between two real ones.
     b.moveTo(xs[start], ys[start]);
-    for (let k = 0; k < len - 1; k++) {
-      const i = start + k;
-      const h = (xs[i + 1] - xs[i]) / 3;
-      b.cubicTo(xs[i] + h, ys[i] + m[k] * h, xs[i + 1] - h, ys[i + 1] - m[k + 1] * h, xs[i + 1], ys[i + 1]);
-    }
+    for (let i = start + 1; i <= end; i++) b.lineTo(xs[i], ys[i]);
     if (len === 1) b.lineTo(xs[start] + 0.5, ys[start]);
     if (floor !== null && finite(floor)) {
       b.lineTo(xs[end], floor);
