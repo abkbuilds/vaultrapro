@@ -31,7 +31,10 @@ import { Route as ArtistArtistIdRouteImport } from './routes/artist.$artistId'
 import { Route as CardCardIdRouteImport } from './routes/card.$cardId'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as ApiPublicAdvisorPicksRouteImport } from './routes/api/public/advisor-picks'
 import { Route as ApiPublicBuildAiPicksRouteImport } from './routes/api/public/build-ai-picks'
+import { Route as ApiPublicCardsRouteImport } from './routes/api/public/cards'
+import { Route as ApiPublicMoversRouteImport } from './routes/api/public/movers'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 import { Route as ApiPublicSyncCatalogRouteImport } from './routes/api/public/sync-catalog'
 import { Route as ApiPublicSyncEbayRouteImport } from './routes/api/public/sync-ebay'
@@ -45,6 +48,8 @@ import { Route as ApiPublicSyncPtcgRouteImport } from './routes/api/public/sync-
 import { Route as ApiPublicSyncTcgdexRouteImport } from './routes/api/public/sync-tcgdex'
 import { Route as ApiPublicSyncTcggoRouteImport } from './routes/api/public/sync-tcggo'
 import { Route as ApiPublicSyncVariantsRouteImport } from './routes/api/public/sync-variants'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCardsIdRouteImport } from './routes/api/public/cards.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -158,9 +163,24 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAdvisorPicksRoute = ApiPublicAdvisorPicksRouteImport.update({
+  id: '/api/public/advisor-picks',
+  path: '/api/public/advisor-picks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBuildAiPicksRoute = ApiPublicBuildAiPicksRouteImport.update({
   id: '/api/public/build-ai-picks',
   path: '/api/public/build-ai-picks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCardsRoute = ApiPublicCardsRouteImport.update({
+  id: '/api/public/cards',
+  path: '/api/public/cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMoversRoute = ApiPublicMoversRouteImport.update({
+  id: '/api/public/movers',
+  path: '/api/public/movers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
@@ -229,6 +249,16 @@ const ApiPublicSyncVariantsRoute = ApiPublicSyncVariantsRouteImport.update({
   path: '/api/public/sync-variants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCardsIdRoute = ApiPublicCardsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCardsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -252,7 +282,10 @@ export interface FileRoutesByFullPath {
   '/card/$cardId': typeof CardCardIdRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/public/advisor-picks': typeof ApiPublicAdvisorPicksRoute
   '/api/public/build-ai-picks': typeof ApiPublicBuildAiPicksRoute
+  '/api/public/cards': typeof ApiPublicCardsRouteWithChildren
+  '/api/public/movers': typeof ApiPublicMoversRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/sync-catalog': typeof ApiPublicSyncCatalogRoute
   '/api/public/sync-ebay': typeof ApiPublicSyncEbayRoute
@@ -266,6 +299,8 @@ export interface FileRoutesByFullPath {
   '/api/public/sync-tcgdex': typeof ApiPublicSyncTcgdexRoute
   '/api/public/sync-tcggo': typeof ApiPublicSyncTcggoRoute
   '/api/public/sync-variants': typeof ApiPublicSyncVariantsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/cards/$id': typeof ApiPublicCardsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -289,7 +324,10 @@ export interface FileRoutesByTo {
   '/card/$cardId': typeof CardCardIdRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/public/advisor-picks': typeof ApiPublicAdvisorPicksRoute
   '/api/public/build-ai-picks': typeof ApiPublicBuildAiPicksRoute
+  '/api/public/cards': typeof ApiPublicCardsRouteWithChildren
+  '/api/public/movers': typeof ApiPublicMoversRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/sync-catalog': typeof ApiPublicSyncCatalogRoute
   '/api/public/sync-ebay': typeof ApiPublicSyncEbayRoute
@@ -303,6 +341,8 @@ export interface FileRoutesByTo {
   '/api/public/sync-tcgdex': typeof ApiPublicSyncTcgdexRoute
   '/api/public/sync-tcggo': typeof ApiPublicSyncTcggoRoute
   '/api/public/sync-variants': typeof ApiPublicSyncVariantsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/cards/$id': typeof ApiPublicCardsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -328,7 +368,10 @@ export interface FileRoutesById {
   '/card/$cardId': typeof CardCardIdRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/public/advisor-picks': typeof ApiPublicAdvisorPicksRoute
   '/api/public/build-ai-picks': typeof ApiPublicBuildAiPicksRoute
+  '/api/public/cards': typeof ApiPublicCardsRouteWithChildren
+  '/api/public/movers': typeof ApiPublicMoversRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/sync-catalog': typeof ApiPublicSyncCatalogRoute
   '/api/public/sync-ebay': typeof ApiPublicSyncEbayRoute
@@ -342,6 +385,8 @@ export interface FileRoutesById {
   '/api/public/sync-tcgdex': typeof ApiPublicSyncTcgdexRoute
   '/api/public/sync-tcggo': typeof ApiPublicSyncTcggoRoute
   '/api/public/sync-variants': typeof ApiPublicSyncVariantsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/cards/$id': typeof ApiPublicCardsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -367,7 +412,10 @@ export interface FileRouteTypes {
     | '/card/$cardId'
     | '/product/$productId'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/public/advisor-picks'
     | '/api/public/build-ai-picks'
+    | '/api/public/cards'
+    | '/api/public/movers'
     | '/api/public/refresh-prices'
     | '/api/public/sync-catalog'
     | '/api/public/sync-ebay'
@@ -381,6 +429,8 @@ export interface FileRouteTypes {
     | '/api/public/sync-tcgdex'
     | '/api/public/sync-tcggo'
     | '/api/public/sync-variants'
+    | '/api/public/version'
+    | '/api/public/cards/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -404,7 +454,10 @@ export interface FileRouteTypes {
     | '/card/$cardId'
     | '/product/$productId'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/public/advisor-picks'
     | '/api/public/build-ai-picks'
+    | '/api/public/cards'
+    | '/api/public/movers'
     | '/api/public/refresh-prices'
     | '/api/public/sync-catalog'
     | '/api/public/sync-ebay'
@@ -418,6 +471,8 @@ export interface FileRouteTypes {
     | '/api/public/sync-tcgdex'
     | '/api/public/sync-tcggo'
     | '/api/public/sync-variants'
+    | '/api/public/version'
+    | '/api/public/cards/$id'
   id:
     | '__root__'
     | '/'
@@ -442,7 +497,10 @@ export interface FileRouteTypes {
     | '/card/$cardId'
     | '/product/$productId'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/public/advisor-picks'
     | '/api/public/build-ai-picks'
+    | '/api/public/cards'
+    | '/api/public/movers'
     | '/api/public/refresh-prices'
     | '/api/public/sync-catalog'
     | '/api/public/sync-ebay'
@@ -456,6 +514,8 @@ export interface FileRouteTypes {
     | '/api/public/sync-tcgdex'
     | '/api/public/sync-tcggo'
     | '/api/public/sync-variants'
+    | '/api/public/version'
+    | '/api/public/cards/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -480,7 +540,10 @@ export interface RootRouteChildren {
   CardCardIdRoute: typeof CardCardIdRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  ApiPublicAdvisorPicksRoute: typeof ApiPublicAdvisorPicksRoute
   ApiPublicBuildAiPicksRoute: typeof ApiPublicBuildAiPicksRoute
+  ApiPublicCardsRoute: typeof ApiPublicCardsRouteWithChildren
+  ApiPublicMoversRoute: typeof ApiPublicMoversRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
   ApiPublicSyncCatalogRoute: typeof ApiPublicSyncCatalogRoute
   ApiPublicSyncEbayRoute: typeof ApiPublicSyncEbayRoute
@@ -494,6 +557,7 @@ export interface RootRouteChildren {
   ApiPublicSyncTcgdexRoute: typeof ApiPublicSyncTcgdexRoute
   ApiPublicSyncTcggoRoute: typeof ApiPublicSyncTcggoRoute
   ApiPublicSyncVariantsRoute: typeof ApiPublicSyncVariantsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -652,11 +716,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/advisor-picks': {
+      id: '/api/public/advisor-picks'
+      path: '/api/public/advisor-picks'
+      fullPath: '/api/public/advisor-picks'
+      preLoaderRoute: typeof ApiPublicAdvisorPicksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/build-ai-picks': {
       id: '/api/public/build-ai-picks'
       path: '/api/public/build-ai-picks'
       fullPath: '/api/public/build-ai-picks'
       preLoaderRoute: typeof ApiPublicBuildAiPicksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cards': {
+      id: '/api/public/cards'
+      path: '/api/public/cards'
+      fullPath: '/api/public/cards'
+      preLoaderRoute: typeof ApiPublicCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/movers': {
+      id: '/api/public/movers'
+      path: '/api/public/movers'
+      fullPath: '/api/public/movers'
+      preLoaderRoute: typeof ApiPublicMoversRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/refresh-prices': {
@@ -750,6 +835,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSyncVariantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cards/$id': {
+      id: '/api/public/cards/$id'
+      path: '/$id'
+      fullPath: '/api/public/cards/$id'
+      preLoaderRoute: typeof ApiPublicCardsIdRouteImport
+      parentRoute: typeof ApiPublicCardsRoute
+    }
   }
 }
 
@@ -763,6 +862,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface ApiPublicCardsRouteChildren {
+  ApiPublicCardsIdRoute: typeof ApiPublicCardsIdRoute
+}
+
+const ApiPublicCardsRouteChildren: ApiPublicCardsRouteChildren = {
+  ApiPublicCardsIdRoute: ApiPublicCardsIdRoute,
+}
+
+const ApiPublicCardsRouteWithChildren = ApiPublicCardsRoute._addFileChildren(
+  ApiPublicCardsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -787,7 +898,10 @@ const rootRouteChildren: RootRouteChildren = {
   CardCardIdRoute: CardCardIdRoute,
   ProductProductIdRoute: ProductProductIdRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  ApiPublicAdvisorPicksRoute: ApiPublicAdvisorPicksRoute,
   ApiPublicBuildAiPicksRoute: ApiPublicBuildAiPicksRoute,
+  ApiPublicCardsRoute: ApiPublicCardsRouteWithChildren,
+  ApiPublicMoversRoute: ApiPublicMoversRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
   ApiPublicSyncCatalogRoute: ApiPublicSyncCatalogRoute,
   ApiPublicSyncEbayRoute: ApiPublicSyncEbayRoute,
@@ -801,6 +915,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSyncTcgdexRoute: ApiPublicSyncTcgdexRoute,
   ApiPublicSyncTcggoRoute: ApiPublicSyncTcggoRoute,
   ApiPublicSyncVariantsRoute: ApiPublicSyncVariantsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

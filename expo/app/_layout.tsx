@@ -17,8 +17,10 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { CollectionProvider } from "../lib/collection";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -85,14 +87,30 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <LovableApiGate>
+                  <CollectionProvider>
+                    <ExpandHost>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          ...platformStackOptions,
+                        }}
+                      >
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen
+                          name="card/[id]"
+                          options={{
+                            headerShown: true,
+                            title: "",
+                            headerBackButtonDisplayMode: "minimal",
+                            headerShadowVisible: false,
+                            ...(Platform.OS === "web" ? { headerStyle: { backgroundColor: palette[scheme].background } } : {}),
+                          }}
+                        />
+                      </Stack>
+                    </ExpandHost>
+                  </CollectionProvider>
+                </LovableApiGate>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

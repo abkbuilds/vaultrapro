@@ -1,0 +1,604 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "getCard",
+      "method": "GET",
+      "path": "/api/public/cards/$id",
+      "file": "src/routes/api/public/cards.$id.ts",
+      "summary": "One card with its recorded price history. Only stored real readings; nothing is estimated.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "card": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "nativeName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": "string"
+              },
+              "setName": {
+                "type": "string"
+              },
+              "setCode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "number": {
+                "type": "string"
+              },
+              "rarity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "image": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "price": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "change7d": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "printing": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "nativeName",
+              "language",
+              "setName",
+              "setCode",
+              "number",
+              "rarity",
+              "image",
+              "price",
+              "change7d",
+              "printing"
+            ],
+            "additionalProperties": false
+          },
+          "artist": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "historySource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "date",
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "card",
+          "artist",
+          "hp",
+          "historySource",
+          "history"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listAdvisorPicks",
+      "method": "GET",
+      "path": "/api/public/advisor-picks",
+      "file": "src/routes/api/public/advisor-picks.ts",
+      "summary": "The latest daily Advisor picks, scored from real recorded prices.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "pickedOn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "itemId": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "setName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "priceAtPick": {
+                  "type": "number"
+                },
+                "score": {
+                  "type": "number"
+                },
+                "recommendation": {
+                  "type": "string"
+                },
+                "riskLevel": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "number"
+                },
+                "thesis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "itemId",
+                "kind",
+                "name",
+                "setName",
+                "image",
+                "priceAtPick",
+                "score",
+                "recommendation",
+                "riskLevel",
+                "confidence",
+                "thesis"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "pickedOn",
+          "picks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMovers",
+      "method": "GET",
+      "path": "/api/public/movers",
+      "file": "src/routes/api/public/movers.ts",
+      "summary": "Biggest real price moves over a day, a week or a month.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "window": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "EN",
+              "JP"
+            ]
+          }
+        },
+        "required": [
+          "window",
+          "language"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "gainers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cardId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "setName": {
+                  "type": "string"
+                },
+                "setCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": "number"
+                },
+                "fromPrice": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "changePct": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "cardId",
+                "name",
+                "setName",
+                "setCode",
+                "number",
+                "language",
+                "image",
+                "price",
+                "fromPrice",
+                "changePct",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "losers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cardId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "setName": {
+                  "type": "string"
+                },
+                "setCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": "number"
+                },
+                "fromPrice": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "changePct": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "cardId",
+                "name",
+                "setName",
+                "setCode",
+                "number",
+                "language",
+                "image",
+                "price",
+                "fromPrice",
+                "changePct",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "gainers",
+          "losers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "searchCards",
+      "method": "GET",
+      "path": "/api/public/cards",
+      "file": "src/routes/api/public/cards.ts",
+      "summary": "Search the card catalogue by name, set code or number, or look cards up by id.",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "all",
+              "EN",
+              "JP"
+            ]
+          },
+          "ids": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "nativeName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "language": {
+                  "type": "string"
+                },
+                "setName": {
+                  "type": "string"
+                },
+                "setCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "number": {
+                  "type": "string"
+                },
+                "rarity": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "change7d": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "printing": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "nativeName",
+                "language",
+                "setName",
+                "setCode",
+                "number",
+                "rarity",
+                "image",
+                "price",
+                "change7d",
+                "printing"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cards",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:f3b4c85383ade973fa5f5cb21e913beda4ac0d7205c536c53bc58e7f831dc580",
+    "src/integrations/supabase/client.ts": "sha256:fd07c64d4e312b11ff629b520abb36c613cbfa688db4096b36c53f5832dee741",
+    "src/integrations/supabase/previewAuthStorage.ts": "sha256:0855688980acece5ecb074d6a9eb3d22f6b0ce0789ee403089569a6cfdd8f564",
+    "src/lib/advisor/advisor.server.ts": "sha256:ef578f0e01a880cc4f81323651347691b8471dad4fe9c2b45ab6cbbf5c0133d9",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/card.ts": "sha256:4948af0e45d70bdd37f7cc0d3bd17a9f8274f03680c29f7aaec58f79066398ed",
+    "src/lib/catalog/jp-english.server.ts": "sha256:600cb7b3981403b7e792414ef2baec39eca10268646440ba4d2c9e90162c4f3c",
+    "src/lib/catalog/jp-images.server.ts": "sha256:09cb233e82570eb7cce8950b0125984897699f17a9e98c53734c690988848843",
+    "src/lib/catalog/jp-names.server.ts": "sha256:66b712f8e3f1a944d690bc63fa3cf063ab3eef4f2a62221822d9b7004c32b052",
+    "src/lib/catalog/missing-sets.server.ts": "sha256:d25f3ff9ee271faf88ba42778b461e8d58e3f1e3ae174190c5ca5c229954e4a1",
+    "src/lib/catalog/sync.server.ts": "sha256:45dc81eeae641fe05634cbeebcd03a9d3900b685f77ba688b46f3a679ad1ecea",
+    "src/lib/catalog/variants.server.ts": "sha256:dc6c873eaab137ea13ed6ec6a366d756cf02ef17ed3616e861244dcbf9965a75",
+    "src/lib/prices/ebay-sync.server.ts": "sha256:011435a3c4599a6010ed0eb5ef7716a424217760fe59f2b4d776ca6eaa84c1da",
+    "src/lib/prices/ebay.server.ts": "sha256:397f56e386945c13d5432708ad64c97180e03acd0f915601d2e929c8394ca2c5",
+    "src/lib/prices/history.server.ts": "sha256:5ce2a59a58958548986e9d6a8cf6b5e44ad94b3f4c425526883874a30d1febe6",
+    "src/lib/prices/outliers.ts": "sha256:29723aede9a18b29a684a1056e1d72ff68ad683c15b8e902b92ae98e6777b3a0",
+    "src/lib/prices/pokewallet-sync.server.ts": "sha256:91cd05ae4942c9944ee3d093b519e407634e1c78b57a8341fdd128d7ad08f34b",
+    "src/lib/prices/pokewallet.server.ts": "sha256:3f1fd1c89882df5f42e37b2868187e126512698be7a089f76bdb137a048cd540",
+    "src/lib/prices/ptcg-sync.server.ts": "sha256:2536f512492649ff72567ec64ed8b896513a511e253d3d34e5f28b2e682772ca",
+    "src/lib/prices/sales.server.ts": "sha256:bdf37333e76f7d4dc9efc3a3d05211b6f68ec086eb201727e420d7ce1a8a3ff4",
+    "src/lib/prices/sources.server.ts": "sha256:7b427aa69c9489f766ab02400fa02c6e581b446c209e7b4f518cf639f221ddf1",
+    "src/lib/prices/tcgcsv.server.ts": "sha256:22d7987de7485f2687bcd8dc166ee06fedf2f5c7c72529f90666337f13d84c29",
+    "src/lib/prices/tcgdex-sync.server.ts": "sha256:d90e8298d0acc2487a8664440e64a2aad704fb7f36fcf5d3040ad1ceac7898a9",
+    "src/lib/prices/tcggo-browse.server.ts": "sha256:86d93dbc4596d3851a3c364a2d4204edb4adc31b4c5bf53bb8408c1daf1eaec1",
+    "src/lib/prices/tcggo.server.ts": "sha256:063774bfdf16b91a65abf26dcc0578513b44c3bf22de9f08de4d8752035080ca",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/tcg/types.ts": "sha256:4a6be20ebfda6ff44f5e6482b6d51f3942686577caeb0bbe93d25e73fb4dbf8f",
+    "src/routes/api/public/advisor-picks.ts": "sha256:982243e18fb258305cbb3f012b45862fb8907006d3187992372759fa0ca5e93b",
+    "src/routes/api/public/build-ai-picks.ts": "sha256:edb7580dca59fd990a6bb1868a81a5bab55ffe116582c07ed2f73fddb07ca8f6",
+    "src/routes/api/public/cards.$id.ts": "sha256:f53b9c8cbe628c84fd06b72f4758a57cb3faf353dc3845ccc6d4286c2cd0a42b",
+    "src/routes/api/public/cards.ts": "sha256:300c6211d168ff5554515cff777340e55c0d16e381ab79b98e1725ba1d9d167b",
+    "src/routes/api/public/movers.ts": "sha256:7a12c1d3374ba445574e4abef962fea717d48987a61bb9fb9a5b947c0c619878",
+    "src/routes/api/public/refresh-prices.ts": "sha256:7311797310f30d93b43fb8642c869609636fd71b39267f806b2c11fa307de21b",
+    "src/routes/api/public/sync-catalog.ts": "sha256:13134bc3ea64b3baf2a61e8a62461a469dab4cac799f106bf990c7b6a7af824a",
+    "src/routes/api/public/sync-ebay.ts": "sha256:c096b609c760507db3bb929648689808c73ea5861123b615b67297c3cd524a8e",
+    "src/routes/api/public/sync-jp-english.ts": "sha256:bb4b72a3efce1f16a7f52786a108bc85cf900a0b4101006c4bd791c1ff6284df",
+    "src/routes/api/public/sync-jp-images.ts": "sha256:dc11f3afeb27aae14a0679a9defe84189bf4167d93fa2e48edc0b7696e8ebe71",
+    "src/routes/api/public/sync-jp-names.ts": "sha256:f73975ac5e676dd4210f262e3338a93b66fd8c76c24aaf415254d407e68141a4",
+    "src/routes/api/public/sync-missing-sets.ts": "sha256:48ae01d77289cbae4446cc3d5b286ed63b6788c4cbefdd054a6eb7bfc46148f3",
+    "src/routes/api/public/sync-pokewallet.ts": "sha256:529a35901d9061a0f1630766941ed7dbedf02ff9d26e36bca03d52004964f92c",
+    "src/routes/api/public/sync-prices.ts": "sha256:91afd1e8a14496da31552f5c0981a961d53b32e719c3a67c82d9a09791d50bb0",
+    "src/routes/api/public/sync-ptcg.ts": "sha256:de0cc58f016d945d91664cde33682c3cb67c80518360833e654d51d8e9533595",
+    "src/routes/api/public/sync-tcgdex.ts": "sha256:6abb2ee4864f50b6a136771f1b55f2cde501049d2bfa77c5beb55aa0458a19f6",
+    "src/routes/api/public/sync-tcggo.ts": "sha256:b4a0475bf128e844af17b7af4062b288616791908883b2fcdb1e9696dd4f321d",
+    "src/routes/api/public/sync-variants.ts": "sha256:f2fcc2f6fb98bc2b7ad657d939f178e5c83a5bf5595295ef82e5e4a81f1d2f96",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

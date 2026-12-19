@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Card Compass",
+    "name": "Vaultra",
     "slug": "p2e68f372b76b4004bfa4a81e76faf004",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p2e68f372b76b4004bfa4a81e76faf004",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.cardcompass.t6gb8v"
