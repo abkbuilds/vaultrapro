@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Card Compass",
+    "slug": "p2e68f372b76b4004bfa4a81e76faf004",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p2e68f372b76b4004bfa4a81e76faf004",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.cardcompass.t6gb8v"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.cardcompass.t6gb8v"
+    }
+  }
+}
